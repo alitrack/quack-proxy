@@ -49,12 +49,15 @@ jobs:
 
       # Pin to a PATCHED toolchain, not go.mod's 1.25.0 minimum: a real
       # govulncheck run against go1.26.11 reported 11 Go stdlib advisories,
-      # while go1.27.4 reports zero. Artifacts shipped to users must be
+      # while go1.27.5 reports zero. Artifacts shipped to users must be
       # built with the same patched stdlib the required vuln-scan job checks.
+      # 2026-12-19: the vuln DB gained GO-2026-7049 / GO-2026-7038 (stdlib,
+      # fixed in go1.27.5); the 1.27.4 pin no longer reports zero, so the pin
+      # moves together with ci.yml's vuln-scan job.
       # The 1.25/1.26 CI matrix still guards source compatibility.
       - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
         with:
-          go-version: '1.27.4'
+          go-version: '1.27.5'
 
       - name: Build
         env:

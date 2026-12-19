@@ -257,16 +257,21 @@ jobs:
     # `continue-on-error` swallowed the install failure. After moving it to
     # 1.26, a real scan reported 11 Go stdlib findings, so it stayed advisory.
     # Those findings are stdlib advisories fixed in a newer toolchain: a real
-    # scan with go1.27.4 + govulncheck@v1.9.0 reports "No vulnerabilities
+    # scan with go1.27.5 + govulncheck@v1.9.0 reports "No vulnerabilities
     # found" (SCAN_RC=0). The baseline is now zero, so this is a REQUIRED
-    # gate. Shipped release binaries MUST be built with >= go1.27.4 too
+    # gate. Shipped release binaries MUST be built with >= go1.27.5 too
     # (see release.yml) or the artifact would still carry the old stdlib.
+    # The pin is a moving target against the vuln DB: on 2026-12-19 the DB
+    # gained GO-2026-7049 (net/http) and GO-2026-7038 (encoding/json), both
+    # stdlib and both fixed in go1.27.5 — with the old 1.27.4 pin this
+    # required gate went red for every PR. When the DB outruns the
+    # toolchain, bump the pin here AND in release.yml in the same PR.
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
         with:
-          go-version: '1.27.4'
+          go-version: '1.27.5'
       - name: govulncheck
         run: |
           go version
