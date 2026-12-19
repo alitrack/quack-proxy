@@ -187,7 +187,7 @@
 | `internal/proxy/haproxy_test.go` | 新增 `TestGenerateHAProxyHardenedEmitsDirectives`（69 个测试函数） |
 | `scripts/verify-hardening.sh` | **新增**：预置账号/chroot + 真实 HAProxy 降权与转发验证，两个负例（未预置账号被拒、≥3.x 未加固告警）；按主版本显式跳过不适用的告警负例 |
 | `.github/workflows/ci.yml` | 新增**必需** `systemd-drill` 与 `vuln-scan` job；`deploy-verify` 增加 R-23 必需步骤；`go` 矩阵加 1.27；移除原 advisory `govulncheck` 步骤 |
-| `.github/workflows/release.yml` | 固定 `go-version: '1.27.4'`，发布产物与漏洞扫描使用同一套补丁 stdlib |
+| `.github/workflows/release.yml` | 固定 `go-version: '1.27.5'`（2026-12-19 随 vuln 库升级自 1.27.4 上移），发布产物与漏洞扫描使用同一套补丁 stdlib |
 | `quack-proxy.example.yaml` / `docs/*.md` / `README.md` / `CHANGELOG.md` | r7 状态收敛与用法说明 |
 
 **本轮再次更正上一轮的「环境限制」结论**：r6 写「环境无 systemd，非 root 安装演练未做」。实际是容器启动参数不对 —— Docker Desktop / WSL2 下用 `--privileged --cgroupns=host` 并把 `/sys/fs/cgroup` 以 **rw** 挂成 cgroup2，`systemd 255` 即 `is-system-running=running`；用 `--cgroupns=private` 会以 `Failed to create /init.scope control group: No such file or directory` 退出。r5 把 apt 被拦当成装不上工具、r6 把 cgroup 命名空间不对当成没有 systemd，**是同一类误判的连续两次重演**，已写入 SCOPE §8 决策记录。

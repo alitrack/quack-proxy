@@ -2,6 +2,15 @@
 
 本文件记录可影响使用者的行为变更。整改台账见 `docs/REMEDIATION.md`，边界见 `docs/SCOPE.md`。
 
+## [Unreleased]
+
+- **CI 工具链上移 go1.27.4 → go1.27.5**（2026-12-19）：vuln 库新增
+  GO-2026-7049（net/http）/ GO-2026-7038（encoding/json）等 4 条 stdlib 公告、
+  修复版本为 go1.27.5，旧钉版下必需的 `vuln-scan` 门对所有 PR 变红；`ci.yml`
+  与 `release.yml` 同步上移，本机 go1.27.5 + govulncheck@v1.9.0 实测
+  `No vulnerabilities found`、全量单测 6/6 包通过。发布产物下次发版即用新
+  stdlib 构建。
+
 ## [0.2.1] — 2026-11-27
 
 **结论先行：** v0.2.0 之后的第一个版本，收录 v0.2.0 tag 以来的全部变更：remediation r1–r17、

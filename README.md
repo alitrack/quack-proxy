@@ -578,7 +578,7 @@ Verified on real systemd 255 (3/3) and enforced as a required CI job.
 
 **CI:** [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs gofmt,
 `go vet`, `go test -race -cover` with a coverage gate (Go 1.25 / 1.26 / 1.27),
-a **required** version-pinned `govulncheck` job (go1.27.4, zero-finding
+a **required** version-pinned `govulncheck` job (go1.27.5, zero-finding
 baseline), Linux + Windows cross-builds, the Python splitter suite, and nine
 **required** real-system gates: `crash-drill` (daemon SIGKILL / R-22),
 `deploy-verify` (`scripts/verify-deploy.sh`: real `haproxy -c -f`, live
@@ -601,7 +601,7 @@ once on the runner (SHA-pinned `actions/cache`), and `quack-e2e.sh` then runs
 `--network none` container. Residual risk, stated plainly: a first-ever cache
 miss still needs the upstream once. Every GitHub Action is
 pinned to a full commit SHA; release binaries are built with the same patched
-`go1.27.4` toolchain the vulnerability gate checks, and release checksums are
+`go1.27.5` toolchain the vulnerability gate checks, and release checksums are
 signed with cosign keyless OIDC (see [SECURITY.md](docs/SECURITY.md)).
 
 **The gate contract is itself tested (r13, extended in r14):** `internal/cicontract`
